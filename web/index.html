@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Sheet Evaluator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="titles">
+      <span class="eyebrow">Marking made simple</span>
+      <h1>Answer Sheet Evaluator</h1>
+      <p class="sub">Enter your answer key, upload photos of student answer sheets, and get marks with question-wise feedback. You can correct any mark before exporting.</p>
+    </div>
+    <div class="exam-field">
+      <label for="examTitle">Exam name</label>
+      <input type="text" id="examTitle" value="Class 8 Science, Unit Test 2">
+    </div>
+  </header>
+
+  <div id="banner"></div>
+
+  <div class="layout">
+    <div class="col">
+      <section class="panel" aria-labelledby="keyHead">
+        <div class="panel-head">
+          <h2 id="keyHead">1. Answer key</h2>
+          <span class="hint">Example key shown. Replace it with yours.</span>
+        </div>
+        <div class="key-list" id="keyList"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn-soft" id="addQ" type="button">+ Add question</button>
+          <button class="btn-quiet" id="clearKey" type="button">Clear key</button>
+        </div>
+        <div class="key-total"><span>Total marks</span><span id="keyTotal">0</span></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" aria-labelledby="upHead">
+        <div class="panel-head">
+          <h2 id="upHead">2. Upload answer sheets</h2>
+          <span class="hint">One image per student</span>
+        </div>
+        <label class="drop" id="drop" tabindex="0" for="fileInput">
+          <strong>Drop images here or click to choose</strong>
+          <span>JPG, PNG or WebP. Flat, well-lit photos read best.</span>
+          <input type="file" id="fileInput" accept="image/*" multiple>
+        </label>
+        <div class="run-bar">
+          <button class="btn" id="runBtn" type="button" disabled>Evaluate sheets</button>
+          <button class="btn-quiet" id="stopBtn" type="button" hidden>Stop</button>
+          <div class="progress" id="progressWrap" hidden><i id="progressBar"></i></div>
+          <span class="run-note" id="runNote"></span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="resHead">
+        <div class="panel-head">
+          <h2 id="resHead">3. Results</h2>
+          <button class="btn-quiet" id="exportBtn" type="button" disabled>Export CSV</button>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="sheets" id="sheets"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
